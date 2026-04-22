@@ -1,4 +1,4 @@
-import 'package:cic_test/products_screen.dart';
+import 'package:cic_test/products_screen/products_screen.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
