@@ -8,12 +8,16 @@ class ProductsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ProductsAppBarWidget(),
-        ProductsSearchWidget(),
-        Expanded(child: PageViewWidget()),
-      ],
+    bool isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    return SafeArea(
+      child: Column(
+        children: [
+          if (!isLandscape)
+          ProductsAppBarWidget(),
+          ProductsSearchWidget(),
+          Expanded(child: PageViewWidget()),
+        ],
+      ),
     );
   }
 }
