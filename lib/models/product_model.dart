@@ -17,7 +17,8 @@ class ProductModel {
 
   static List<ProductModel> dummyProducts = [
     ProductModel(
-      imageUrl: 'https://freepngimg.com/thumb/shoes/28530-3-sneaker-transparent-background.png',
+      imageUrl:
+          'https://freepngimg.com/thumb/running_shoes/48-nike-running-shoes-png-image.png',
       name: 'Nike Air Pegasus',
       price: 180.99,
       rate: 4.5,
@@ -41,7 +42,8 @@ class ProductModel {
       buyersNumber: '5K',
     ),
     ProductModel(
-      imageUrl: 'https://freepngimg.com/thumb/running_shoes/44-running-shoes-png-image.png',
+      imageUrl:
+          'https://freepngimg.com/thumb/running_shoes/44-running-shoes-png-image.png',
       name: 'Nike Raptor',
       price: 260.99,
       rate: 5.0,
@@ -53,7 +55,21 @@ class ProductModel {
       buyersNumber: '1.8K',
     ),
     ProductModel(
-      imageUrl: 'https://freepngimg.com/thumb/running_shoes/48-nike-running-shoes-png-image.png',
+      imageUrl:
+          'https://freepngimg.com/thumb/running_shoes/48-nike-running-shoes-png-image.png',
+      name: 'Basketball Jordans',
+      price: 110.99,
+      rate: 4.5,
+      buyersImages: [
+        'https://randomuser.me/api/portraits/women/4.jpg',
+        'https://randomuser.me/api/portraits/women/5.jpg',
+        'https://randomuser.me/api/portraits/men/7.jpg',
+      ],
+      buyersNumber: '8K',
+    ),
+    ProductModel(
+      imageUrl:
+          'https://freepngimg.com/thumb/running_shoes/48-nike-running-shoes-png-image.png',
       name: 'Basketball Jordans',
       price: 110.99,
       rate: 4.5,

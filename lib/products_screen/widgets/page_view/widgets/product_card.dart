@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import '../../../../product_details/product_details_screen.dart';
 
 class ProductCard extends StatelessWidget {
-  ProductModel productModel;
+  final ProductModel productModel;
 
-  ProductCard({super.key, required this.productModel});
+  const ProductCard({super.key, required this.productModel});
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +20,27 @@ class ProductCard extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (context) =>
+          PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) =>
                 ProductDetailsScreen(productModel: productModel),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              const begin = Offset(0.0, 0.05);
+              const end = Offset.zero;
+              const curve = Curves.easeOut;
+
+              var tween =
+                  Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+
+              return FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: animation.drive(tween),
+                  child: child,
+                ),
+              );
+            },
+            transitionDuration: const Duration(milliseconds: 600),
           ),
         );
       },
@@ -37,7 +55,10 @@ class ProductCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Center(
-              child: Image.network(productModel.imageUrl, height: 110),
+              child: Hero(
+                tag: 'product_${productModel.name}',
+                child: Image.network(productModel.imageUrl, height: 110),
+              ),
             ),
           ),
           const SizedBox(height: 8),

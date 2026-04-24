@@ -38,7 +38,8 @@ class _SizeSelectorState extends State<SizeSelector> {
                     _selectedSizeIndex = index;
                   });
                 },
-                child: Container(
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
                   width: 50,
                   margin: const EdgeInsets.only(right: 12),
                   decoration: BoxDecoration(

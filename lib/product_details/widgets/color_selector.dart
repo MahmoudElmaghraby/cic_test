@@ -40,7 +40,8 @@ class _ColorSelectorState extends State<ColorSelector> {
                     _selectedColorIndex = index;
                   });
                 },
-                child: Container(
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
                   margin: const EdgeInsets.only(right: 12),
                   padding: const EdgeInsets.all(3),
                   decoration: BoxDecoration(
@@ -51,7 +52,7 @@ class _ColorSelectorState extends State<ColorSelector> {
                     ),
                   ),
                   child: CircleAvatar(
-                    radius: 15,
+                    radius: isSelected ? 15 : 12,
                     backgroundColor: colors[index],
                   ),
                 ),
