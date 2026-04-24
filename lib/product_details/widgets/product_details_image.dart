@@ -12,8 +12,11 @@ class ProductDetailsImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    var screenSize = MediaQuery.of(context).size;
     return Container(
-      height: 300,
+      // 2. بدل 300 الثابتة، هنقوله خد 35% من طول الشاشة
+      height: screenSize.height * 0.35,
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(

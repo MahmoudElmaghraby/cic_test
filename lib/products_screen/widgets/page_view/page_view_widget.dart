@@ -78,14 +78,28 @@ class _PageViewWidgetState extends State<PageViewWidget> {
             },
             controller: _pageController,
             children: [
-              GridView.count(
-                crossAxisCount: 2,
-                padding: const EdgeInsets.all(16),
-                crossAxisSpacing: 12,
-                childAspectRatio: 0.7,
-                children: ProductModel.dummyProducts
-                    .map((product) => ProductCard(productModel: product))
-                    .toList(),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  // 2. حسبنا عرض الشاشة المتاح
+                  double screenWidth = constraints.maxWidth;
+
+                  // 3. المنطق: لو الشاشة صغيرة (موبايل) اعرض 2، لو تابلت 3 أو 4
+                  int crossAxisCount = 2;
+                  if (screenWidth > 600 && screenWidth < 900) {
+                    crossAxisCount = 3; // تابلت
+                  } else if (screenWidth >= 900) {
+                    crossAxisCount = 4; // ويب أو شاشة كبيرة
+                  }
+                  return  GridView.count(
+                    crossAxisCount: crossAxisCount,
+                    padding: const EdgeInsets.all(16),
+                    crossAxisSpacing: 12,
+                    childAspectRatio: crossAxisCount == 2 ? 0.7 : 0.95,
+                    children: ProductModel.dummyProducts
+                        .map((product) => ProductCard(productModel: product))
+                        .toList(),
+                  );
+                },
               ),
               const Center(child: Text('popular tap')),
               const Center(child: Text('newest deals ')),
