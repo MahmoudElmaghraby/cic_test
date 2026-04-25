@@ -1,4 +1,5 @@
 class ProductModel {
+  final int id;
   final String imageUrl;
   final String name;
   final double price;
@@ -7,6 +8,7 @@ class ProductModel {
   final String buyersNumber;
 
   ProductModel({
+    required this.id,
     required this.imageUrl,
     required this.name,
     required this.price,
@@ -17,6 +19,7 @@ class ProductModel {
 
   static List<ProductModel> dummyProducts = [
     ProductModel(
+      id: 1,
       imageUrl:
           'https://freepngimg.com/thumb/running_shoes/48-nike-running-shoes-png-image.png',
       name: 'Nike Air Pegasus',
@@ -30,6 +33,7 @@ class ProductModel {
       buyersNumber: '2K',
     ),
     ProductModel(
+      id: 2,
       imageUrl: 'https://freepngimg.com/thumb/shoes/28090-6-sneaker-file.png',
       name: 'Jordan Jump XV',
       price: 120.99,
@@ -42,6 +46,7 @@ class ProductModel {
       buyersNumber: '5K',
     ),
     ProductModel(
+      id: 3,
       imageUrl:
           'https://freepngimg.com/thumb/running_shoes/44-running-shoes-png-image.png',
       name: 'Nike Raptor',
@@ -55,6 +60,7 @@ class ProductModel {
       buyersNumber: '1.8K',
     ),
     ProductModel(
+      id: 4,
       imageUrl:
           'https://freepngimg.com/thumb/running_shoes/48-nike-running-shoes-png-image.png',
       name: 'Basketball Jordans',
@@ -68,6 +74,7 @@ class ProductModel {
       buyersNumber: '8K',
     ),
     ProductModel(
+      id: 5,
       imageUrl:
           'https://freepngimg.com/thumb/running_shoes/48-nike-running-shoes-png-image.png',
       name: 'Basketball Jordans',

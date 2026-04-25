@@ -20,27 +20,10 @@ class ProductCard extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) =>
-                ProductDetailsScreen(productModel: productModel),
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
-              const begin = Offset(0.0, 0.05);
-              const end = Offset.zero;
-              const curve = Curves.easeOut;
-
-              var tween =
-                  Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-
-              return FadeTransition(
-                opacity: animation,
-                child: SlideTransition(
-                  position: animation.drive(tween),
-                  child: child,
-                ),
-              );
-            },
-            transitionDuration: const Duration(milliseconds: 600),
+          MaterialPageRoute(
+            builder: (context) => ProductDetailsScreen(
+              productModel: productModel,
+            ),
           ),
         );
       },
@@ -56,7 +39,7 @@ class ProductCard extends StatelessWidget {
             ),
             child: Center(
               child: Hero(
-                tag: 'product_${productModel.name}',
+                tag: productModel.id.toString(),
                 child: Image.network(productModel.imageUrl, height: 110),
               ),
             ),

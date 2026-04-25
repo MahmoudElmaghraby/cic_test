@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 class ProductDetailsImage extends StatelessWidget {
   final String imageUrl;
-  final String productName;
+  final int productId;
 
   const ProductDetailsImage({
     super.key,
     required this.imageUrl,
-    required this.productName,
+    required this.productId,
   });
 
   @override
@@ -29,7 +29,7 @@ class ProductDetailsImage extends StatelessWidget {
       ),
       child: Center(
         child: Hero(
-          tag: 'product_$productName',
+          tag: productId.toString(),
           child: Image.network(
             imageUrl,
             height: 220,
